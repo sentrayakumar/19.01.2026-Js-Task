@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Tasks (1-15)</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root { --primary: #2563eb; --bg: #f8fafc; --sidebar: #1e293b; --text: #0f172a; }
+        body { margin: 0; font-family: sans-serif; display: flex; height: 100vh; background: var(--bg); overflow: hidden; }
+        
+        /* Sidebar */
+        .sidebar { width: 250px; background: var(--sidebar); color: white; display: flex; flex-direction: column; flex-shrink: 0; }
+        .sidebar-header { padding: 20px; background: #0f172a; font-weight: bold; border-bottom: 1px solid #334155; }
+        .task-list { flex: 1; overflow-y: auto; }
+        .task-btn { width: 100%; padding: 15px; border: none; background: transparent; color: #cbd5e1; text-align: left; cursor: pointer; border-bottom: 1px solid #334155; }
+        .task-btn:hover { background: #334155; color: white; }
+        .task-btn.active { background: var(--primary); color: white; border-left: 4px solid white; }
+
+        /* Content */
+        .main-content { flex: 1; padding: 40px; overflow-y: auto; }
+        .container { display: none; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); max-width: 600px; margin: 0 auto; }
+        .container.active { display: block; }
+        
+        h2 { margin-top: 0; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
+        input, button, textarea { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #cbd5e1; border-radius: 5px; box-sizing: border-box; }
+        button { background: var(--primary); color: white; border: none; cursor: pointer; font-weight: bold; }
+        button:hover { opacity: 0.9; }
+        .row { display: flex; gap: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 10px; border: 1px solid #e2e8f0; text-align: left; }
+        .error { color: red; font-size: 0.8rem; display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-header">Completed Tasks (1-15)</div>
+        <div class="task-list" id="taskList"></div>
+    </div>
+
+    <div class="main-content">
+        <div id="welcome" class="container active">
+            <h2>Welcome</h2>
+            <p>Select a task from the sidebar. Only completed tasks (1-15) are shown here.</p>
+        </div>
+
+        <div id="task-1" class="container">
+            <h2>1. User Registration</h2>
+            <input type="text" id="t1-user" placeholder="Username">
+            <input type="password" id="t1-pass" placeholder="Password">
+            <button onclick="task1()">Register</button>
+        </div>
+
+        <div id="task-2" class="container">
+            <h2>2. Login App</h2>
+            <input type="text" id="t2-user" placeholder="User: admin">
+            <input type="password" id="t2-pass" placeholder="Pass: 1234">
+            <button onclick="task2()">Login</button>
+            <p id="t2-msg"></p>
+        </div>
+
+        <div id="task-3" class="container">
+            <h2>3. Employee List</h2>
+            <input type="text" id="t3-name" placeholder="Name">
+            <button onclick="task3()">Add</button>
+            <ul id="t3-list"></ul>
+        </div>
+
+        <div id="task-4" class="container">
+            <h2>4. Student Report</h2>
+            <input type="text" id="t4-name" placeholder="Name">
+            <input type="number" id="t4-mark" placeholder="Marks">
+            <button onclick="task4()">Add Report</button>
+            <table id="t4-table"><tr><th>Name</th><th>Result</th></tr></table>
+        </div>
+
+        <div id="task-5" class="container">
+            <h2>5. Form Validation</h2>
+            <input type="text" id="t5-in" placeholder="Required Field">
+            <small class="error" id="t5-err">This field is required</small>
+            <button onclick="task5()">Validate</button>
+        </div>
+
+        <div id="task-6" class="container">
+            <h2>6. Dashboard UI</h2>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div style="background:#dbeafe; padding:20px; text-align:center;">User: 100</div>
+                <div style="background:#dcfce7; padding:20px; text-align:center;">Sales: $500</div>
+            </div>
+        </div>
+
+        <div id="task-7" class="container">
+            <h2>7. Search Filter</h2>
+            <input type="text" onkeyup="task7(this)" placeholder="Search...">
+            <ul id="t7-list"><li>Apple</li><li>Banana</li><li>Cherry</li><li>Date</li></ul>
+        </div>
+
+        <div id="task-8" class="container">
+            <h2>8. Theme Toggle</h2>
+            <button onclick="document.body.style.filter = document.body.style.filter ? '' : 'invert(1)'">Toggle Dark Mode</button>
+        </div>
+
+        <div id="task-9" class="container">
+            <h2>9. Pagination</h2>
+            <ul id="t9-list"></ul>
+            <button onclick="task9(-1)">Prev</button> <span id="t9-page">1</span> <button onclick="task9(1)">Next</button>
+        </div>
+
+        <div id="task-10" class="container">
+            <h2>10. Profile (LocalStorage)</h2>
+            <input type="text" id="t10-name" placeholder="Your Name">
+            <button onclick="localStorage.setItem('user', document.getElementById('t10-name').value); alert('Saved')">Save</button>
+        </div>
+
+        <div id="task-11" class="container">
+            <h2>11. Todo List</h2>
+            <input type="text" id="t11-in" placeholder="Task">
+            <button onclick="task11()">Add</button>
+            <ul id="t11-list"></ul>
+        </div>
+
+        <div id="task-12" class="container">
+            <h2>12. Auto-Save Notes</h2>
+            <textarea id="t12-area" oninput="localStorage.setItem('note', this.value)"></textarea>
+            <script>document.getElementById('t12-area').value = localStorage.getItem('note') || ''</script>
+        </div>
+
+        <div id="task-13" class="container">
+            <h2>13. Sortable Table</h2>
+            <p>Click Header to Sort</p>
+            <table id="t13-table">
+                <thead><th onclick="task13()">Price (Sort)</th></thead>
+                <tbody><tr><td>200</td></tr><tr><td>100</td></tr><tr><td>300</td></tr></tbody>
+            </table>
+        </div>
+
+        <div id="task-14" class="container">
+            <h2>14. Modal</h2>
+            <button onclick="document.getElementById('mod').style.display='block'">Open</button>
+            <div id="mod" style="display:none; background:#eee; padding:20px; border:1px solid #999; margin-top:10px;">
+                <p>Hello!</p> <button onclick="this.parentElement.style.display='none'">Close</button>
+            </div>
+        </div>
+
+        <div id="task-15" class="container">
+            <h2>15. Multi-Step Form</h2>
+            <div id="s1">Step 1 <button onclick="document.getElementById('s1').style.display='none';document.getElementById('s2').style.display='block'">Next</button></div>
+            <div id="s2" style="display:none;">Step 2 <button onclick="alert('Done')">Submit</button></div>
+        </div>
+
+    </div>
+
+    <script>
+        // CONFIG
+        const tasks = [
+            "1. Registration", "2. Login", "3. Employee List", "4. Student Report", 
+            "5. Validation", "6. Dashboard", "7. Search Filter", "8. Theme Toggle",
+            "9. Pagination", "10. Profile Save", "11. Todo List", "12. Notes AutoSave",
+            "13. Sort Table", "14. Modal", "15. Multi Step"
+        ];
+
+        // INIT SIDEBAR
+        const list = document.getElementById('taskList');
+        tasks.forEach((t, i) => {
+            let btn = document.createElement('button');
+            btn.className = 'task-btn';
+            btn.innerText = t;
+            btn.onclick = () => showTask(i + 1);
+            list.appendChild(btn);
+        });
+
+        function showTask(id) {
+            document.querySelectorAll('.container').forEach(d => d.style.display = 'none');
+            let el = document.getElementById('task-' + id);
+            if(el) el.style.display = 'block';
+        }
+
+        // LOGIC FUNCTIONS
+        function task1() { alert("Registered!"); }
+        function task2() { 
+            let u = document.getElementById('t2-user').value;
+            document.getElementById('t2-msg').innerText = (u==='admin') ? "Success" : "Fail"; 
+        }
+        function task3() {
+            let n = document.getElementById('t3-name').value;
+            document.getElementById('t3-list').innerHTML += `<li>${n}</li>`;
+        }
+        function task4() {
+            let m = document.getElementById('t4-mark').value;
+            let r = m >= 50 ? "Pass" : "Fail";
+            document.getElementById('t4-table').innerHTML += `<tr><td>Std</td><td>${r}</td></tr>`;
+        }
+        function task5() {
+            let v = document.getElementById('t5-in').value;
+            document.getElementById('t5-err').style.display = v ? 'none' : 'block';
+        }
+        function task7(el) {
+            let lis = document.getElementById('t7-list').children;
+            for(let li of lis) li.style.display = li.innerText.toLowerCase().includes(el.value.toLowerCase()) ? '' : 'none';
+        }
+        
+        let page = 1;
+        function task9(d) {
+            page += d; 
+            document.getElementById('t9-page').innerText = page;
+            document.getElementById('t9-list').innerHTML = `<li>Item ${(page-1)*5 + 1}</li><li>...</li>`;
+        }
+
+        function task11() {
+            let t = document.getElementById('t11-in').value;
+            document.getElementById('t11-list').innerHTML += `<li>${t}</li>`;
+        }
+
+        function task13() {
+            let tbl = document.getElementById('t13-table');
+            let rows = Array.from(tbl.rows).slice(1);
+            rows.sort((a,b) => a.cells[0].innerText - b.cells[0].innerText);
+            rows.forEach(r => tbl.appendChild(r));
+        }
+
+    </script>
+</body>
+</html>

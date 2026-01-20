@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Tasks (36-45)</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root { --primary: #be185d; --bg: #fdf2f8; --sidebar: #831843; --text: #0f172a; }
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; display: flex; height: 100vh; background: var(--bg); overflow: hidden; }
+        
+        /* SIDEBAR */
+        .sidebar { width: 260px; background: var(--sidebar); color: white; display: flex; flex-direction: column; flex-shrink: 0; }
+        .sidebar-header { padding: 20px; font-weight: bold; background: #500724; border-bottom: 1px solid #9d174d; }
+        .task-list { flex: 1; overflow-y: auto; }
+        .task-btn { width: 100%; padding: 15px; border: none; background: transparent; color: #fbcfe8; text-align: left; cursor: pointer; border-bottom: 1px solid #9d174d; transition: 0.2s; }
+        .task-btn:hover { background: #9d174d; color: white; }
+        .task-btn.active { background: #db2777; color: white; font-weight: bold; border-left: 5px solid white; }
+
+        /* CONTENT */
+        .main-content { flex: 1; padding: 40px; overflow-y: auto; position: relative; }
+        .container { display: none; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 650px; margin: 0 auto; }
+        .container.active { display: block; animation: slideIn 0.3s ease-out; }
+
+        /* COMMON UI */
+        h2 { margin-top: 0; color: var(--text); border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
+        input, button, select { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+        button { background: var(--primary); color: white; border: none; cursor: pointer; font-weight: bold; }
+        button:hover { opacity: 0.9; }
+        
+        /* SPECIFIC WIDGETS */
+        .loader { border: 4px solid #f3f3f3; border-top: 4px solid var(--primary); border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; margin: 20px auto; display: none; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .chart-container { display: flex; align-items: flex-end; height: 200px; gap: 10px; border-bottom: 2px solid #333; padding-bottom: 5px; }
+        .bar { background: var(--primary); width: 40px; text-align: center; color: white; font-size: 10px; transition: height 0.5s; }
+        
+        .tour-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 999; display: none; }
+        .tour-box { position: absolute; background: white; padding: 20px; border-radius: 5px; width: 250px; z-index: 1000; text-align: center; }
+
+        @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-header">Part 4: Tasks 36-45</div>
+        <div class="task-list" id="taskList"></div>
+    </div>
+
+    <div class="main-content">
+        
+        <div id="welcome" class="container active">
+            <h2>Welcome to Part 4</h2>
+            <p>Select Tasks 36-45 from the sidebar.</p>
+            <p>Includes: Offline Logic, Charts, Onboarding, and Workflow.</p>
+        </div>
+
+        <div id="task-36" class="container">
+            <h2>36. Offline-First Form</h2>
+            <p id="net-status" style="font-weight:bold; color:green;">Status: Online</p>
+            <input type="text" id="t36-in" placeholder="Type data...">
+            <button onclick="saveOffline()">Submit Data</button>
+            <p id="t36-msg"></p>
+        </div>
+
+        <div id="task-37" class="container">
+            <h2>37. Session Expiry Warning</h2>
+            <p>Wait for 5 seconds without clicking anything.</p>
+            <button onclick="resetTimer()">I am active (Reset Timer)</button>
+            <p id="t37-status">Active</p>
+        </div>
+
+        <div id="task-38" class="container">
+            <h2>38. Dynamic Content Loader</h2>
+            <button onclick="loadContent()">Load Data from API</button>
+            <div id="t38-loader" class="loader"></div>
+            <div id="t38-content" style="margin-top:20px; text-align:center;"></div>
+        </div>
+
+        <div id="task-39" class="container">
+            <h2>39. Keyboard Accessibility</h2>
+            <p>Use TAB key to navigate. Enter to select.</p>
+            <div tabindex="0" class="a11y-box" style="border:1px solid #ccc; padding:10px; margin:5px;" onkeydown="if(event.key==='Enter') alert('Box 1 Selected')">Focusable Box 1</div>
+            <div tabindex="0" class="a11y-box" style="border:1px solid #ccc; padding:10px; margin:5px;" onkeydown="if(event.key==='Enter') alert('Box 2 Selected')">Focusable Box 2</div>
+            <div tabindex="0" class="a11y-box" style="border:1px solid #ccc; padding:10px; margin:5px;" onkeydown="if(event.key==='Enter') alert('Box 3 Selected')">Focusable Box 3</div>
+        </div>
+
+        <div id="task-40" class="container">
+            <h2>40. Theme Customization</h2>
+            <label>Choose Primary Color:</label>
+            <input type="color" id="t40-color" value="#be185d" onchange="changeTheme(this.value)">
+            <button>Sample Button</button>
+        </div>
+
+        <div id="task-41" class="container">
+            <h2>41. Mini Admin Panel</h2>
+            <table style="width:100%; border-collapse:collapse;">
+                <tr style="background:#eee;"><th style="padding:10px;">User</th><th style="padding:10px;">Action</th></tr>
+                <tr><td style="padding:10px;">User A</td><td><button style="background:red; padding:5px;" onclick="this.closest('tr').remove()">Delete</button></td></tr>
+                <tr><td style="padding:10px;">User B</td><td><button style="background:red; padding:5px;" onclick="this.closest('tr').remove()">Delete</button></td></tr>
+                <tr><td style="padding:10px;">User C</td><td><button style="background:red; padding:5px;" onclick="this.closest('tr').remove()">Delete</button></td></tr>
+            </table>
+        </div>
+
+        <div id="task-42" class="container">
+            <h2>42. User Onboarding Flow</h2>
+            <button id="tour-start" onclick="startTour()">Start Tour</button>
+            <div style="margin-top:20px; padding:20px; border:1px solid #ccc;" id="tour-step-1">
+                <strong>Important Feature</strong>
+                <p>This is the first feature to learn.</p>
+            </div>
+        </div>
+
+        <div id="task-43" class="container">
+            <h2>43. Reporting Dashboard (CSS Charts)</h2>
+            <div class="chart-container">
+                <div class="bar" style="height: 50%;">50%</div>
+                <div class="bar" style="height: 80%;">80%</div>
+                <div class="bar" style="height: 30%;">30%</div>
+                <div class="bar" style="height: 90%;">90%</div>
+                <div class="bar" style="height: 60%;">60%</div>
+            </div>
+            <button onclick="randomizeChart()" style="margin-top:20px;">Update Data</button>
+        </div>
+
+        <div id="task-44" class="container">
+            <h2>44. Workflow Status</h2>
+            <div id="wf-status" style="padding:10px; background:#eee; margin-bottom:10px; font-weight:bold;">Status: Draft</div>
+            <button id="wf-btn" onclick="nextWorkflow()">Submit for Approval</button>
+        </div>
+
+        <div id="task-45" class="container">
+            <h2>45. Error Handling System</h2>
+            <button onclick="simulateApi()">Fetch Sensitive Data</button>
+            <div id="err-ui" style="display:none; background:#fee2e2; color:#b91c1c; padding:15px; margin-top:15px; border:1px solid #f87171; border-radius:5px;">
+                <strong>Error 500:</strong> Server not responding.
+                <button style="background:#b91c1c; margin-top:10px;" onclick="simulateApi()">Retry</button>
+            </div>
+            <div id="success-ui" style="display:none; color:green; margin-top:10px;">Data loaded successfully!</div>
+        </div>
+
+    </div>
+
+    <div id="tour-overlay" class="tour-overlay">
+        <div id="tour-box" class="tour-box">
+            <h3 id="tour-title">Welcome</h3>
+            <p id="tour-text">Let's take a quick tour.</p>
+            <button onclick="endTour()">Got it</button>
+        </div>
+    </div>
+
+    <script>
+        // --- SETUP SIDEBAR ---
+        const tasks = [
+            "36. Offline-First Form", "37. Session Expiry", "38. Content Loader", 
+            "39. Keyboard Accessibility", "40. Theme Customization", "41. Mini Admin Panel", 
+            "42. User Onboarding", "43. Reporting Dashboard", "44. Form Workflow", "45. Error Handling"
+        ];
+        
+        const taskList = document.getElementById('taskList');
+        const containers = document.querySelectorAll('.container');
+
+        tasks.forEach((t, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'task-btn';
+            btn.innerText = t;
+            btn.onclick = () => loadTask(i + 36);
+            taskList.appendChild(btn);
+        });
+
+        function loadTask(id) {
+            document.querySelectorAll('.task-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            containers.forEach(c => c.classList.remove('active'));
+            
+            const el = document.getElementById(`task-${id}`);
+            if(el) el.classList.add('active');
+        }
+
+        // --- 36. OFFLINE FORM ---
+        window.addEventListener('online', updateNet);
+        window.addEventListener('offline', updateNet);
+        function updateNet() {
+            const stat = document.getElementById('net-status');
+            if(navigator.onLine) { stat.innerText = "Status: Online"; stat.style.color="green"; }
+            else { stat.innerText = "Status: Offline (Data will save locally)"; stat.style.color="orange"; }
+        }
+        function saveOffline() {
+            const val = document.getElementById('t36-in').value;
+            if(navigator.onLine) {
+                document.getElementById('t36-msg').innerText = "Sent to Server!";
+            } else {
+                localStorage.setItem('offline_data', val);
+                document.getElementById('t36-msg').innerText = "Saved to LocalStorage (Waiting for internet)";
+            }
+        }
+
+        // --- 37. SESSION EXPIRY ---
+        let sessionTimer;
+        function startSession() {
+            clearTimeout(sessionTimer);
+            document.getElementById('t37-status').innerText = "Active";
+            sessionTimer = setTimeout(() => {
+                document.getElementById('t37-status').innerText = "Session Expired! Please login again.";
+                document.getElementById('t37-status').style.color = "red";
+                alert("Warning: Session Expiring Soon!");
+            }, 5000);
+        }
+        function resetTimer() { startSession(); }
+        // Start on load logic handled by user interaction for demo
+
+        // --- 38. LOADER ---
+        function loadContent() {
+            document.getElementById('t38-loader').style.display = "block";
+            document.getElementById('t38-content').innerText = "";
+            setTimeout(() => {
+                document.getElementById('t38-loader').style.display = "none";
+                document.getElementById('t38-content').innerText = "Data Loaded Successfully from API.";
+            }, 2000);
+        }
+
+        // --- 40. THEME ---
+        function changeTheme(color) {
+            document.documentElement.style.setProperty('--primary', color);
+            // Also update sidebar for visual consistency
+            document.querySelector('.sidebar-header').style.backgroundColor = color;
+        }
+
+        // --- 42. TOUR ---
+        function startTour() {
+            const overlay = document.getElementById('tour-overlay');
+            const box = document.getElementById('tour-box');
+            const target = document.getElementById('tour-step-1').getBoundingClientRect();
+            
+            overlay.style.display = 'block';
+            box.style.top = (target.bottom + 10) + 'px';
+            box.style.left = target.left + 'px';
+        }
+        function endTour() {
+            document.getElementById('tour-overlay').style.display = 'none';
+        }
+
+        // --- 43. CHARTS ---
+        function randomizeChart() {
+            const bars = document.querySelectorAll('.bar');
+            bars.forEach(bar => {
+                const h = Math.floor(Math.random() * 100) + "%";
+                bar.style.height = h;
+                bar.innerText = h;
+            });
+        }
+
+        // --- 44. WORKFLOW ---
+        let wfState = 0;
+        function nextWorkflow() {
+            const states = ["Draft", "Pending Approval", "Approved", "Published"];
+            const btnStates = ["Submit", "Approve", "Publish", "Done"];
+            
+            if(wfState < 3) wfState++;
+            
+            document.getElementById('wf-status').innerText = "Status: " + states[wfState];
+            document.getElementById('wf-btn').innerText = wfState === 3 ? "Process Complete" : btnStates[wfState];
+            
+            if(wfState === 2) document.getElementById('wf-status').style.color = "green";
+        }
+
+        // --- 45. ERROR HANDLING ---
+        function simulateApi() {
+            document.getElementById('err-ui').style.display = 'none';
+            document.getElementById('success-ui').style.display = 'none';
+            
+            const success = Math.random() > 0.5; // 50% chance of error
+            
+            if(success) {
+                document.getElementById('success-ui').style.display = 'block';
+            } else {
+                document.getElementById('err-ui').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

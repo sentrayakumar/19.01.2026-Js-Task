@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Tasks (26-35)</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root { --primary: #0f766e; --bg: #f0fdfa; --sidebar: #134e4a; --text: #0f172a; }
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; display: flex; height: 100vh; background: var(--bg); overflow: hidden; }
+        
+        /* SIDEBAR */
+        .sidebar { width: 260px; background: var(--sidebar); color: white; display: flex; flex-direction: column; flex-shrink: 0; }
+        .sidebar-header { padding: 20px; font-weight: bold; background: #115e59; border-bottom: 1px solid #2dd4bf; }
+        .task-list { flex: 1; overflow-y: auto; }
+        .task-btn { width: 100%; padding: 15px; border: none; background: transparent; color: #ccfbf1; text-align: left; cursor: pointer; border-bottom: 1px solid #115e59; transition: 0.2s; }
+        .task-btn:hover { background: #0d9488; color: white; }
+        .task-btn.active { background: #2dd4bf; color: #134e4a; font-weight: bold; border-left: 5px solid white; }
+
+        /* CONTENT */
+        .main-content { flex: 1; padding: 40px; overflow-y: auto; position: relative; }
+        .container { display: none; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 650px; margin: 0 auto; }
+        .container.active { display: block; animation: slideIn 0.3s ease-out; }
+
+        /* UI ELEMENTS */
+        h2 { margin-top: 0; color: var(--text); border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
+        input, select, textarea { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 1rem; }
+        button { background: var(--primary); color: white; padding: 12px; border: none; border-radius: 6px; cursor: pointer; font-size: 1rem; width: 100%; transition: 0.2s; }
+        button:hover { opacity: 0.9; transform: translateY(-1px); }
+        .btn-small { width: auto; padding: 8px 15px; font-size: 0.9rem; margin-right: 5px; margin-top: 5px; }
+
+        /* SPECIFIC STYLES */
+        .highlight { background-color: yellow; font-weight: bold; }
+        
+        .tab-header { display: flex; border-bottom: 1px solid #ccc; margin-bottom: 15px; }
+        .tab-btn { background: none; color: #555; border: none; padding: 10px 20px; cursor: pointer; width: auto; border-bottom: 3px solid transparent; }
+        .tab-btn.active-tab { border-bottom-color: var(--primary); color: var(--primary); font-weight: bold; }
+        
+        .widget-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+        .widget { padding: 15px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 5px; }
+
+        @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-header">Part 3: Tasks 26-35</div>
+        <div class="task-list" id="taskList"></div>
+    </div>
+
+    <div class="main-content">
+        
+        <div id="welcome" class="container active">
+            <h2>Welcome to Part 3</h2>
+            <p>Select Tasks 26-35 from the sidebar.</p>
+            <p>Includes: Tabs, State Management, Router, and Rules Engine.</p>
+        </div>
+
+        <div id="task-26" class="container">
+            <h2>26. Live Search & Highlight</h2>
+            <input type="text" id="t26-search" onkeyup="task26()" placeholder="Search word (e.g. 'code')...">
+            <p id="t26-text" style="line-height:1.6; color:#333;">
+                This is a simple paragraph to demonstrate live search highlighting. 
+                You can type any word like 'code', 'simple', or 'search' to see the magic happen instantly.
+                Coding is fun when you can see immediate results.
+            </p>
+        </div>
+
+        <div id="task-27" class="container">
+            <h2>27. Tabs (No Libraries)</h2>
+            <div class="tab-header">
+                <button class="tab-btn active-tab" onclick="openTab(0)">Home</button>
+                <button class="tab-btn" onclick="openTab(1)">Profile</button>
+                <button class="tab-btn" onclick="openTab(2)">Settings</button>
+            </div>
+            <div class="tab-content" style="display:block;"><h3>Home Content</h3><p>Welcome to the home tab.</p></div>
+            <div class="tab-content" style="display:none;"><h3>Profile Content</h3><p>This is your profile info.</p></div>
+            <div class="tab-content" style="display:none;"><h3>Settings Content</h3><p>Change your settings here.</p></div>
+        </div>
+
+        <div id="task-28" class="container">
+            <h2>28. Data Store Manager</h2>
+            <div style="display:flex; gap:10px;">
+                <input type="text" id="t28-key" placeholder="Key">
+                <input type="text" id="t28-val" placeholder="Value">
+            </div>
+            <button onclick="storeAdd()">Add to Store</button>
+            <table style="width:100%; margin-top:15px; border-collapse:collapse;">
+                <thead><tr style="background:#eee;"><th style="padding:10px; text-align:left;">Key</th><th style="padding:10px; text-align:left;">Value</th></tr></thead>
+                <tbody id="t28-table"></tbody>
+            </table>
+        </div>
+
+        <div id="task-29" class="container">
+            <h2>29. Summary Generator</h2>
+            <p>Enter numbers separated by commas (e.g. 10, 20, 50, 5)</p>
+            <input type="text" id="t29-in" onkeyup="calcSummary()">
+            <div class="widget-grid">
+                <div class="widget">Sum: <strong id="sum-val">0</strong></div>
+                <div class="widget">Avg: <strong id="avg-val">0</strong></div>
+                <div class="widget">Max: <strong id="max-val">0</strong></div>
+                <div class="widget">Min: <strong id="min-val">0</strong></div>
+            </div>
+        </div>
+
+        <div id="task-30" class="container">
+            <h2>30. JSON to Form Builder</h2>
+            <p>This form is generated entirely from a JSON array in JS.</p>
+            <div id="t30-form-area"></div>
+            <button onclick="alert('Submitted!')" style="margin-top:10px;">Submit Generated Form</button>
+        </div>
+
+        <div id="task-31" class="container">
+            <h2>31. Mini State Manager</h2>
+            <p>Change the state below. All listeners update automatically.</p>
+            <div style="background:#f0f9ff; padding:15px; border-radius:5px; margin-bottom:15px;">
+                <strong>Current State (Count): </strong> <span id="state-disp-1" style="color:red; font-size:1.2rem;">0</span>
+            </div>
+            <button onclick="updateState(1)" class="btn-small">Increment (+)</button>
+            <button onclick="updateState(-1)" class="btn-small">Decrement (-)</button>
+            <p>Listener 2 (Mirror): <span id="state-disp-2">0</span></p>
+        </div>
+
+        <div id="task-32" class="container">
+            <h2>32. Role-Based Rendering</h2>
+            <select id="t32-role" onchange="renderRole()">
+                <option value="guest">Guest</option>
+                <option value="user">User</option>
+                <option value="admin">Admin</option>
+            </select>
+            <div id="t32-ui" style="border:1px dashed #ccc; padding:20px; text-align:center;">
+                </div>
+        </div>
+
+        <div id="task-33" class="container">
+            <h2>33. Basic Hash Router</h2>
+            <p>Click links to change content without reloading.</p>
+            <div style="margin-bottom:15px;">
+                <a href="#home" onclick="route(event, 'home')" style="margin-right:15px; color:blue;">Home</a>
+                <a href="#about" onclick="route(event, 'about')" style="margin-right:15px; color:blue;">About</a>
+                <a href="#contact" onclick="route(event, 'contact')" style="color:blue;">Contact</a>
+            </div>
+            <div id="router-view" style="padding:20px; background:#fafafa; border:1px solid #ddd;">
+                Select a link above...
+            </div>
+        </div>
+
+        <div id="task-34" class="container">
+            <h2>34. Form Rules Engine</h2>
+            <p>Rule: If Age < 18, hide "Driver License No".</p>
+            <input type="number" id="t34-age" placeholder="Enter Age" oninput="checkRules()">
+            
+            <div id="t34-license-field" style="display:none; transition:0.3s;">
+                <label>Driver License Number (Required for 18+)</label>
+                <input type="text" placeholder="License No">
+            </div>
+            
+            <div id="t34-parent-field" style="display:block;">
+                <label>Parent Name (Required for under 18)</label>
+                <input type="text" placeholder="Parent Name">
+            </div>
+        </div>
+
+        <div id="task-35" class="container">
+            <h2>35. Dynamic Widget Dashboard</h2>
+            <button onclick="addWidget('Weather')" class="btn-small">Add Weather</button>
+            <button onclick="addWidget('Clock')" class="btn-small">Add Clock</button>
+            <button onclick="addWidget('Note')" class="btn-small">Add Note</button>
+            <div id="widget-area" class="widget-grid"></div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- SETUP SIDEBAR ---
+        const tasks = [
+            "26. Live Search Highlight", "27. Tab Switching", "28. Data Store Manager", 
+            "29. Summary Generator", "30. Reusable Form Comp", "31. State Management", 
+            "32. Role-Based UI", "33. Client Router", "34. Rules Engine", "35. Dynamic Widgets"
+        ];
+        
+        const taskList = document.getElementById('taskList');
+        const containers = document.querySelectorAll('.container');
+
+        tasks.forEach((t, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'task-btn';
+            btn.innerText = t;
+            btn.onclick = () => loadTask(i + 26);
+            taskList.appendChild(btn);
+        });
+
+        function loadTask(id) {
+            document.querySelectorAll('.task-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            containers.forEach(c => c.classList.remove('active'));
+            
+            const el = document.getElementById(`task-${id}`);
+            if(el) el.classList.add('active');
+        }
+
+        // --- 26. HIGHLIGHT SEARCH ---
+        const originalText = document.getElementById('t26-text').innerText;
+        function task26() {
+            const term = document.getElementById('t26-search').value;
+            const p = document.getElementById('t26-text');
+            if(!term) { p.innerText = originalText; return; }
+            
+            const regex = new RegExp(`(${term})`, "gi");
+            p.innerHTML = originalText.replace(regex, `<span class="highlight">$1</span>`);
+        }
+
+        // --- 27. TAB SWITCHING ---
+        function openTab(idx) {
+            const contents = document.querySelectorAll('.tab-content');
+            const btns = document.querySelectorAll('.tab-btn');
+            
+            contents.forEach((c, i) => c.style.display = i === idx ? 'block' : 'none');
+            btns.forEach((b, i) => b.className = i === idx ? 'tab-btn active-tab' : 'tab-btn');
+        }
+
+        // --- 28. DATA STORE ---
+        let store = [];
+        function storeAdd() {
+            const k = document.getElementById('t28-key').value;
+            const v = document.getElementById('t28-val').value;
+            if(!k || !v) return;
+            store.push({ k, v });
+            renderStore();
+            document.getElementById('t28-key').value = '';
+            document.getElementById('t28-val').value = '';
+        }
+        function renderStore() {
+            const tbody = document.getElementById('t28-table');
+            tbody.innerHTML = store.map(item => `
+                <tr style="border-bottom:1px solid #eee">
+                    <td style="padding:10px;">${item.k}</td>
+                    <td style="padding:10px;">${item.v}</td>
+                </tr>`).join('');
+        }
+
+        // --- 29. SUMMARY GENERATOR ---
+        function calcSummary() {
+            const val = document.getElementById('t29-in').value;
+            const nums = val.split(',').map(n => parseFloat(n.trim())).filter(n => !isNaN(n));
+            
+            if(nums.length === 0) return;
+
+            const sum = nums.reduce((a,b) => a+b, 0);
+            const avg = (sum / nums.length).toFixed(2);
+            const max = Math.max(...nums);
+            const min = Math.min(...nums);
+
+            document.getElementById('sum-val').innerText = sum;
+            document.getElementById('avg-val').innerText = avg;
+            document.getElementById('max-val').innerText = max;
+            document.getElementById('min-val').innerText = min;
+        }
+
+        // --- 30. JSON FORM BUILDER ---
+        const formConfig = [
+            { label: "Full Name", type: "text", placeholder: "Sentrayakumar" },
+            { label: "Email Address", type: "email", placeholder: "sentrayakumar@gmail.com" },
+            { label: "Account Type", type: "select", options: ["Personal", "Business"] }
+        ];
+        
+        const formArea = document.getElementById('t30-form-area');
+        formConfig.forEach(field => {
+            let html = `<label style="display:block; margin-top:10px; font-weight:500">${field.label}</label>`;
+            if(field.type === 'select') {
+                html += `<select>${field.options.map(o => `<option>${o}</option>`).join('')}</select>`;
+            } else {
+                html += `<input type="${field.type}" placeholder="${field.placeholder}">`;
+            }
+            formArea.innerHTML += html;
+        });
+
+        // --- 31. STATE MANAGER ---
+        let state = { count: 0 };
+        function updateState(val) {
+            state.count += val;
+            // Notify Listeners
+            document.getElementById('state-disp-1').innerText = state.count;
+            document.getElementById('state-disp-2').innerText = state.count;
+        }
+
+        // --- 32. ROLE UI ---
+        function renderRole() {
+            const role = document.getElementById('t32-role').value;
+            const ui = document.getElementById('t32-ui');
+            
+            if(role === 'guest') {
+                ui.innerHTML = `<p>Welcome Guest. Please Login.</p>`;
+            } else if (role === 'user') {
+                ui.innerHTML = `<p>Hello User.</p><button class="btn-small">View Profile</button>`;
+            } else if (role === 'admin') {
+                ui.innerHTML = `<p>Admin Dashboard.</p><button class="btn-small">Edit Users</button> <button class="btn-small" style="background:red">Delete DB</button>`;
+            }
+        }
+        renderRole(); // Init
+
+        // --- 33. ROUTER ---
+        function route(e, path) {
+            e.preventDefault();
+            const view = document.getElementById('router-view');
+            const content = {
+                'home': '<h3>Home Page</h3><p>Welcome to the homepage.</p>',
+                'about': '<h3>About Us</h3><p>We are a tech company.</p>',
+                'contact': '<h3>Contact</h3><p>Email us at: test@mail.com</p>'
+            };
+            view.innerHTML = content[path];
+        }
+
+        // --- 34. RULES ENGINE ---
+        function checkRules() {
+            const age = parseInt(document.getElementById('t34-age').value);
+            const licField = document.getElementById('t34-license-field');
+            const parField = document.getElementById('t34-parent-field');
+
+            if (age >= 18) {
+                licField.style.display = 'block';
+                parField.style.display = 'none';
+            } else {
+                licField.style.display = 'none';
+                parField.style.display = 'block';
+            }
+        }
+
+        // --- 35. DYNAMIC WIDGETS ---
+        function addWidget(type) {
+            const area = document.getElementById('widget-area');
+            const div = document.createElement('div');
+            div.className = 'widget';
+            
+            let content = "";
+            if(type === 'Weather') content = "☀️ Sunny 28°C";
+            if(type === 'Clock') content = "🕒 " + new Date().toLocaleTimeString();
+            if(type === 'Note') content = "📝 Don't forget to code!";
+            
+            div.innerHTML = `<strong>${type} Widget</strong><p>${content}</p> <button onclick="this.parentElement.remove()" style="background:#ef4444; width:auto; padding:5px 10px; font-size:0.8rem;">Remove</button>`;
+            area.appendChild(div);
+        }
+
+    </script>
+</body>
+</html>

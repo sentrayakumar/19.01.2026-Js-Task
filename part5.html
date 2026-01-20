@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Tasks (46-50)</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root { --primary: #4338ca; --bg: #eef2ff; --sidebar: #312e81; --text: #1e293b; }
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; display: flex; height: 100vh; background: var(--bg); overflow: hidden; }
+        
+        /* SIDEBAR */
+        .sidebar { width: 260px; background: var(--sidebar); color: white; display: flex; flex-direction: column; flex-shrink: 0; }
+        .sidebar-header { padding: 20px; font-weight: bold; background: #1e1b4b; border-bottom: 1px solid #4338ca; }
+        .task-list { flex: 1; overflow-y: auto; }
+        .task-btn { width: 100%; padding: 15px; border: none; background: transparent; color: #a5b4fc; text-align: left; cursor: pointer; border-bottom: 1px solid #4338ca; transition: 0.2s; }
+        .task-btn:hover { background: #4338ca; color: white; }
+        .task-btn.active { background: #6366f1; color: white; font-weight: bold; border-left: 5px solid white; }
+
+        /* CONTENT */
+        .main-content { flex: 1; padding: 40px; overflow-y: auto; position: relative; }
+        .container { display: none; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 800px; margin: 0 auto; }
+        .container.active { display: block; animation: slideIn 0.3s ease-out; }
+
+        /* COMMON UI */
+        h2 { margin-top: 0; color: var(--text); border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
+        input, select, button { padding: 10px; border-radius: 5px; border: 1px solid #ccc; font-size: 1rem; }
+        input, select { width: 100%; box-sizing: border-box; margin-bottom: 10px; }
+        button { background: var(--primary); color: white; border: none; cursor: pointer; }
+        button:hover { opacity: 0.9; }
+
+        /* TASK 48 UI LIB */
+        .ui-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .badge { padding: 5px 10px; border-radius: 12px; font-size: 0.8rem; color: white; }
+        
+        /* TASK 50 FINAL APP */
+        .crm-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .crm-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        .crm-table th { background: #f1f5f9; text-align: left; padding: 12px; }
+        .crm-table td { border-bottom: 1px solid #e2e8f0; padding: 12px; }
+        .status-active { color: green; font-weight: bold; }
+        .status-inactive { color: red; font-weight: bold; }
+
+        @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-header">Part 5: Final Batch</div>
+        <div class="task-list" id="taskList"></div>
+    </div>
+
+    <div class="main-content">
+        
+        
+<div id="task-46" class="container">
+            <h2>46. Advanced Search & Filter</h2>
+            <div style="display:flex; gap:10px; margin-bottom:15px;">
+                <input type="text" id="t46-search" onkeyup="filterData()" placeholder="Search Name..." style="flex:2;">
+                <select id="t46-cat" onchange="filterData()" style="flex:1;">
+                    <option value="all">All Roles</option>
+                    <option value="dev">Developer</option>
+                    <option value="des">Designer</option>
+                    <option value="hr">HR</option>
+                </select>
+            </div>
+            <ul id="t46-list" style="list-style:none; padding:0;">
+                </ul>
+        </div>
+
+        <div id="task-47" class="container">
+            <h2>47. User Preferences Manager</h2>
+            <p>Toggle settings and reload page to see persistence.</p>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <label><input type="checkbox" id="pref-email"> Receive Emails</label>
+                <label><input type="checkbox" id="pref-sms"> Receive SMS</label>
+                <label>Language: 
+                    <select id="pref-lang" style="width:auto; margin-left:10px;">
+                        <option value="en">English</option>
+                        <option value="ta">Tamil</option>
+                        <option value="es">Spanish</option>
+                    </select>
+                </label>
+            </div>
+            <button onclick="savePrefs()" style="margin-top:15px; width:auto;">Save Preferences</button>
+            <span id="pref-msg" style="margin-left:10px; color:green;"></span>
+        </div>
+
+        <div id="task-48" class="container">
+            <h2>48. UI Component Library</h2>
+            <p>A collection of reusable CSS components.</p>
+            
+            <h3>Buttons</h3>
+            <div class="ui-grid">
+                <button>Primary</button>
+                <button style="background:#10b981;">Success</button>
+                <button style="background:#ef4444;">Danger</button>
+            </div>
+
+            <h3>Badges</h3>
+            <div class="ui-grid">
+                <span class="badge" style="background:#3b82f6">New</span>
+                <span class="badge" style="background:#f59e0b">Pending</span>
+                <span class="badge" style="background:#64748b">Draft</span>
+            </div>
+
+            <h3>Inputs</h3>
+            <input type="text" placeholder="Standard Input">
+            <input type="text" placeholder="Disabled Input" disabled>
+        </div>
+
+        <div id="task-49" class="container">
+            <h2>49. Optimized List Rendering</h2>
+            <p>Rendering 10,000 items efficiently using DocumentFragment.</p>
+            <button onclick="renderLargeList()">Render 10,000 Items</button>
+            <div id="t49-output" style="height:200px; overflow-y:auto; border:1px solid #ccc; margin-top:10px;">
+                <p style="padding:10px; color:#666;">List is empty.</p>
+            </div>
+        </div>
+
+        <div id="task-50" class="container">
+            <div class="crm-header">
+                <h2 style="border:none; margin:0;">🚀 TechCorp CRM</h2>
+                <button onclick="showAddModal()" style="width:auto;">+ New Employee</button>
+            </div>
+
+            <div style="margin-bottom:15px; display:flex; gap:10px;">
+                <input type="text" id="crm-search" placeholder="Search employees..." onkeyup="renderCRM()">
+            </div>
+
+            <table class="crm-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="crm-body">
+                    </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <div id="crm-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5);">
+        <div style="background:white; width:300px; margin:15% auto; padding:20px; border-radius:8px;">
+            <h3>Add Employee</h3>
+            <input type="text" id="crm-name" placeholder="Full Name">
+            <select id="crm-role">
+                <option>Developer</option>
+                <option>Designer</option>
+                <option>Manager</option>
+            </select>
+            <select id="crm-status">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+            </select>
+            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:10px;">
+                <button onclick="closeModal()" style="background:#64748b;">Cancel</button>
+                <button onclick="addEmployee()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- SIDEBAR SETUP ---
+        const tasks = [
+            "46. Search + Filter Dash", "47. User Preferences", "48. UI Component Lib", 
+            "49. Performance List", "50. Company CRM App"
+        ];
+        
+        const taskList = document.getElementById('taskList');
+        const containers = document.querySelectorAll('.container');
+
+        tasks.forEach((t, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'task-btn';
+            btn.innerText = t;
+            btn.onclick = () => loadTask(i + 46);
+            taskList.appendChild(btn);
+        });
+
+        function loadTask(id) {
+            document.querySelectorAll('.task-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            containers.forEach(c => c.classList.remove('active'));
+            
+            const el = document.getElementById(`task-${id}`);
+            if(el) el.classList.add('active');
+
+            // Init specific tasks
+            if(id === 46) initTask46();
+            if(id === 47) loadPrefs();
+            if(id === 50) renderCRM();
+        }
+
+        // --- 46. SEARCH + FILTER ---
+        const users46 = [
+            { name: "Alice", role: "dev" }, { name: "Bob", role: "des" },
+            { name: "Charlie", role: "hr" }, { name: "David", role: "dev" },
+            { name: "Eve", role: "des" }, { name: "Frank", role: "dev" }
+        ];
+
+        function initTask46() { filterData(); }
+
+        function filterData() {
+            const search = document.getElementById('t46-search').value.toLowerCase();
+            const cat = document.getElementById('t46-cat').value;
+            const list = document.getElementById('t46-list');
+            
+            list.innerHTML = "";
+            
+            const filtered = users46.filter(u => {
+                const matchesSearch = u.name.toLowerCase().includes(search);
+                const matchesCat = cat === "all" || u.role === cat;
+                return matchesSearch && matchesCat;
+            });
+
+            filtered.forEach(u => {
+                const li = document.createElement('li');
+                li.style.padding = "10px";
+                li.style.borderBottom = "1px solid #eee";
+                li.innerHTML = `<strong>${u.name}</strong> <span style="color:#666">(${u.role.toUpperCase()})</span>`;
+                list.appendChild(li);
+            });
+            if(filtered.length === 0) list.innerHTML = "<li style='padding:10px'>No results found.</li>";
+        }
+
+        // --- 47. USER PREFS ---
+        function savePrefs() {
+            const prefs = {
+                email: document.getElementById('pref-email').checked,
+                sms: document.getElementById('pref-sms').checked,
+                lang: document.getElementById('pref-lang').value
+            };
+            localStorage.setItem('user_prefs', JSON.stringify(prefs));
+            document.getElementById('pref-msg').innerText = "Saved!";
+            setTimeout(() => document.getElementById('pref-msg').innerText = "", 2000);
+        }
+
+        function loadPrefs() {
+            const data = localStorage.getItem('user_prefs');
+            if(data) {
+                const prefs = JSON.parse(data);
+                document.getElementById('pref-email').checked = prefs.email;
+                document.getElementById('pref-sms').checked = prefs.sms;
+                document.getElementById('pref-lang').value = prefs.lang;
+            }
+        }
+
+        // --- 49. PERFORMANCE LIST ---
+        function renderLargeList() {
+            const container = document.getElementById('t49-output');
+            container.innerHTML = "Loading...";
+            
+            // Using setTimeout to allow UI to update "Loading" text
+            setTimeout(() => {
+                const fragment = document.createDocumentFragment();
+                for(let i=1; i<=10000; i++) {
+                    const p = document.createElement('p');
+                    p.style.padding = "5px";
+                    p.style.borderBottom = "1px solid #eee";
+                    p.innerText = `Item #${i} - Generated dynamically`;
+                    fragment.appendChild(p);
+                }
+                container.innerHTML = "";
+                container.appendChild(fragment);
+                alert("10,000 items rendered efficiently using DocumentFragment!");
+            }, 100);
+        }
+
+        // --- 50. FINAL CRM APP ---
+        // Seed data or load from storage
+        let crmData = JSON.parse(localStorage.getItem('crm_data')) || [
+            { id: 101, name: "Kumar", role: "Developer", status: "Active" },
+            { id: 102, name: "Ram", role: "Manager", status: "Active" },
+            { id: 103, name: "Rajesh", role: "Designer", status: "Inactive" }
+        ];
+
+        function renderCRM() {
+            const tbody = document.getElementById('crm-body');
+            const search = document.getElementById('crm-search').value.toLowerCase();
+            tbody.innerHTML = "";
+
+            const filtered = crmData.filter(u => u.name.toLowerCase().includes(search));
+
+            filtered.forEach(u => {
+                const tr = document.createElement('tr');
+                const statusClass = u.status === "Active" ? "status-active" : "status-inactive";
+                tr.innerHTML = `
+                    <td>#${u.id}</td>
+                    <td><strong>${u.name}</strong></td>
+                    <td>${u.role}</td>
+                    <td class="${statusClass}">${u.status}</td>
+                    <td>
+                        <button style="background:#ef4444; padding:5px 10px; font-size:0.8rem;" onclick="deleteEmp(${u.id})">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            localStorage.setItem('crm_data', JSON.stringify(crmData));
+        }
+
+        function showAddModal() { document.getElementById('crm-modal').style.display = 'block'; }
+        function closeModal() { document.getElementById('crm-modal').style.display = 'none'; }
+
+        function addEmployee() {
+            const name = document.getElementById('crm-name').value;
+            const role = document.getElementById('crm-role').value;
+            const status = document.getElementById('crm-status').value;
+
+            if(!name) return alert("Name is required");
+
+            const newId = crmData.length > 0 ? crmData[crmData.length-1].id + 1 : 101;
+            crmData.push({ id: newId, name, role, status });
+            
+            // Reset & Close
+            document.getElementById('crm-name').value = "";
+            closeModal();
+            renderCRM();
+        }
+
+        function deleteEmp(id) {
+            if(confirm("Are you sure?")) {
+                crmData = crmData.filter(u => u.id !== id);
+                renderCRM();
+            }
+        }
+
+    </script>
+</body>
+</html>

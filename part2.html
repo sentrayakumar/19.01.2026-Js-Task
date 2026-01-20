@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JS Tasks (16-25)</title>
+    <style>
+        /* CSS Same as Part 1 for consistency */
+        :root { --primary: #8b5cf6; --bg: #f3f4f6; --sidebar: #2e1065; }
+        body { margin: 0; font-family: sans-serif; display: flex; height: 100vh; background: var(--bg); }
+        .sidebar { width: 250px; background: var(--sidebar); color: white; display: flex; flex-direction: column; }
+        .task-btn { width: 100%; padding: 15px; border: none; background: transparent; color: #ddd; text-align: left; cursor: pointer; border-bottom: 1px solid #4c1d95; }
+        .task-btn:hover { background: #4c1d95; }
+        .main-content { flex: 1; padding: 40px; overflow-y: auto; }
+        .container { display: none; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 600px; margin: 0 auto; }
+        h2 { border-bottom: 2px solid #ddd; padding-bottom: 10px; }
+        input, select { width: 100%; padding: 10px; margin: 5px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { background: var(--primary); color: white; padding: 10px; border: none; border-radius: 4px; cursor: pointer; width: 100%; margin-top: 10px; }
+        .toast { position: fixed; bottom: 20px; right: 20px; background: #333; color: white; padding: 10px 20px; border-radius: 5px; display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div style="padding:20px; font-weight:bold; background:#1e1b4b;">Tasks 16-25</div>
+        <div id="taskList"></div>
+    </div>
+
+    <div class="main-content">
+        <div id="welcome" class="container" style="display:block">
+            <h2>Part 2: Advanced Tasks</h2>
+            <p>Select tasks 16-25 from the sidebar.</p>
+        </div>
+
+        <div id="task-16" class="container">
+            <h2>16. Search Suggestions</h2>
+            <input type="text" id="t16-in" onkeyup="task16(this)" placeholder="Type 'Java'...">
+            <div id="t16-sugg" style="border:1px solid #eee; display:none;"></div>
+        </div>
+
+        <div id="task-17" class="container">
+            <h2>17. Settings Dashboard</h2>
+            <label><input type="checkbox" id="t17-chk"> Enable Notifications</label>
+            <button onclick="localStorage.setItem('notify', document.getElementById('t17-chk').checked); alert('Saved')">Save Settings</button>
+        </div>
+
+        <div id="task-18" class="container">
+            <h2>18. Form Draft (Restore)</h2>
+            <textarea id="t18-txt" rows="5" placeholder="Type something..." oninput="localStorage.setItem('draft', this.value)"></textarea>
+            <button onclick="document.getElementById('t18-txt').value = localStorage.getItem('draft')">Restore Draft</button>
+        </div>
+
+        <div id="task-19" class="container">
+            <h2>19. User Activity Log</h2>
+            <button onclick="logAct('Clicked Button A')">Button A</button>
+            <button onclick="logAct('Clicked Button B')">Button B</button>
+            <ul id="t19-log" style="margin-top:20px; border-top:1px solid #eee; padding-top:10px;"></ul>
+        </div>
+
+        <div id="task-20" class="container">
+            <h2>20. Toast Notification</h2>
+            <button onclick="showToast('Operation Successful!')">Show Success Toast</button>
+            <button onclick="showToast('Error Occurred!')" style="background:red">Show Error Toast</button>
+        </div>
+
+        <div id="task-21" class="container">
+            <h2>21. Simple CRUD</h2>
+            <input type="text" id="t21-in" placeholder="New Item">
+            <button onclick="crudAdd()">Add Item</button>
+            <ul id="t21-list" style="margin-top:10px;"></ul>
+        </div>
+
+        <div id="task-22" class="container">
+            <h2>22. Dependent Dropdown</h2>
+            <select id="t22-main" onchange="updateSub()">
+                <option value="">Select Country</option>
+                <option value="in">India</option>
+                <option value="us">USA</option>
+            </select>
+            <select id="t22-sub"><option>Select City</option></select>
+        </div>
+
+        <div id="task-23" class="container">
+            <h2>23. Conditional Logic</h2>
+            <label><input type="checkbox" onchange="document.getElementById('t23-extra').style.display = this.checked ? 'block' : 'none'"> Show Extra Field</label>
+            <input type="text" id="t23-extra" style="display:none" placeholder="Extra Info (Required if checked)">
+        </div>
+
+        <div id="task-24" class="container">
+            <h2>24. Edit Table Row</h2>
+            <table border="1" style="width:100%; border-collapse:collapse;">
+                <tr><td id="t24-d1">Data 1</td><td><button onclick="editRow(this)">Edit</button></td></tr>
+            </table>
+        </div>
+
+        <div id="task-25" class="container">
+            <h2>25. Prevent Duplicates</h2>
+            <input type="text" id="t25-in" placeholder="Enter Email">
+            <button onclick="checkDup()">Add Email</button>
+            <p id="t25-msg"></p>
+            <ul id="t25-list"><li>test@gmail.com</li></ul>
+        </div>
+
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        const tasks = [
+            "16. Search Suggestions", "17. Settings", "18. Form Draft", "19. Activity Log",
+            "20. Notification Toast", "21. CRUD System", "22. Dropdown Logic", 
+            "23. Conditional Form", "24. Edit Table Row", "25. Prevent Duplicate"
+        ];
+
+        const list = document.getElementById('taskList');
+        tasks.forEach((t, i) => {
+            let btn = document.createElement('button');
+            btn.className = 'task-btn';
+            btn.innerText = t;
+            btn.onclick = () => {
+                document.querySelectorAll('.container').forEach(c => c.style.display='none');
+                document.getElementById('task-' + (16+i)).style.display='block';
+            };
+            list.appendChild(btn);
+        });
+
+        // 16. Autocomplete
+        function task16(el) {
+            const data = ["Java", "JavaScript", "Python", "PHP", "C++"];
+            const match = data.filter(d => d.toLowerCase().includes(el.value.toLowerCase()));
+            const div = document.getElementById('t16-sugg');
+            div.style.display = el.value ? 'block' : 'none';
+            div.innerHTML = match.map(m => `<div style="padding:5px; border-bottom:1px solid #eee">${m}</div>`).join('');
+        }
+
+        // 19. Logger
+        function logAct(msg) {
+            let t = new Date().toLocaleTimeString();
+            document.getElementById('t19-log').innerHTML += `<li>[${t}] ${msg}</li>`;
+        }
+
+        // 20. Toast
+        function showToast(msg) {
+            let t = document.getElementById('toast');
+            t.innerText = msg;
+            t.style.display = 'block';
+            setTimeout(() => t.style.display = 'none', 3000);
+        }
+
+        // 21. CRUD
+        function crudAdd() {
+            let val = document.getElementById('t21-in').value;
+            let li = document.createElement('li');
+            li.innerHTML = `${val} <button style="width:auto; padding:2px 5px; font-size:10px; margin-left:10px; background:red;" onclick="this.parentElement.remove()">Del</button>`;
+            document.getElementById('t21-list').appendChild(li);
+        }
+
+        // 22. Dropdown
+        function updateSub() {
+            let val = document.getElementById('t22-main').value;
+            let sub = document.getElementById('t22-sub');
+            sub.innerHTML = val === 'in' 
+                ? '<option>Chennai</option><option>Mumbai</option>' 
+                : '<option>New York</option><option>Texas</option>';
+        }
+
+        // 24. Edit Row
+        function editRow(btn) {
+            let td = document.getElementById('t24-d1');
+            let newTx = prompt("Edit Data:", td.innerText);
+            if(newTx) td.innerText = newTx;
+        }
+
+        // 25. Duplicate
+        function checkDup() {
+            let val = document.getElementById('t25-in').value;
+            let exists = Array.from(document.querySelectorAll('#t25-list li')).some(li => li.innerText === val);
+            if(exists) {
+                document.getElementById('t25-msg').innerText = "Already Exists!";
+                document.getElementById('t25-msg').style.color = "red";
+            } else {
+                document.getElementById('t25-list').innerHTML += `<li>${val}</li>`;
+                document.getElementById('t25-msg').innerText = "Added";
+                document.getElementById('t25-msg').style.color = "green";
+            }
+        }
+    </script>
+</body>
+</html>

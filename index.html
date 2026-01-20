@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>50 JS Tasks - Master Index</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #0f172a;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        h1 { margin-bottom: 30px; border-bottom: 3px solid #3b82f6; padding-bottom: 10px; }
+        .menu-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            width: 90%;
+            max-width: 800px;
+        }
+        .menu-card {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #334155;
+            transition: 0.3s;
+            text-decoration: none;
+            color: #e2e8f0;
+            font-weight: bold;
+            display: block;
+        }
+        .menu-card:hover {
+            transform: translateY(-5px);
+            background: #3b82f6;
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+        .subtitle {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-top: 5px;
+            display: block;
+        }
+        .menu-card:hover .subtitle { color: #dbeafe; }
+    </style>
+</head>
+<body>
+
+    <h1>50 JavaScript Tasks Challenge</h1>
+    <p style="margin-bottom: 40px; color: #cbd5e1;">Select a part to view the completed tasks.</p>
+
+    <div class="menu-container">
+        <a href="part1.html" class="menu-card">
+            PART 1
+            <span class="subtitle">Tasks 1 to 15</span>
+        </a>
+
+        <a href="part2.html" class="menu-card">
+            PART 2
+            <span class="subtitle">Tasks 16 to 25</span>
+        </a>
+
+        <a href="part3.html" class="menu-card">
+            PART 3
+            <span class="subtitle">Tasks 26 to 35</span>
+        </a>
+
+        <a href="part4.html" class="menu-card">
+            PART 4
+            <span class="subtitle">Tasks 36 to 45</span>
+        </a>
+
+        <a href="part5.html" class="menu-card">
+            PART 5
+            <span class="subtitle">Tasks 46 to 50</span>
+        </a>
+    </div>
+
+</body>
+</html>
